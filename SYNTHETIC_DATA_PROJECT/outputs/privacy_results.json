@@ -1,0 +1,10 @@
+{
+    "CTGAN": {
+        "Privacy Score": 2388.932202182298,
+        "Interpretation": "LOW PRIVACY RISK (safe)"
+    },
+    "TVAE": {
+        "Privacy Score": 2059.382480463114,
+        "Interpretation": "LOW PRIVACY RISK (safe)"
+    }
+}
