@@ -1,5 +1,5 @@
 
-# Synthetic Tabular Data Generation using CTGAN and TVAE
+# Synthetic Tabular Data Generation using CTGAN and TVAE.
 
 ## Features
 - CTGAN
