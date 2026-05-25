@@ -1,4 +1,3 @@
-
 pandas
 numpy
 matplotlib
@@ -9,3 +8,5 @@ sdv
 torch
 mlflow
 joblib
+python-dateutil
+streamlit

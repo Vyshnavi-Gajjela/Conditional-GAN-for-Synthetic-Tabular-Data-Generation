@@ -1,0 +1,22 @@
+{
+    "CTGAN": {
+        "Privacy Metrics": {
+            "Average Distance": 12.01339365171443,
+            "Minimum Distance": 2.549608835569419,
+            "Median Distance": 11.37815329131833,
+            "Maximum Distance": 45.808491890550684,
+            "Exact Duplicate Percentage": 0.0
+        },
+        "Interpretation": "LOW PRIVACY RISK (safe)"
+    },
+    "TVAE": {
+        "Privacy Metrics": {
+            "Average Distance": 15.858518074323543,
+            "Minimum Distance": 2.5480310658286816,
+            "Median Distance": 15.053495209898188,
+            "Maximum Distance": 49.29395170628579,
+            "Exact Duplicate Percentage": 0.0
+        },
+        "Interpretation": "LOW PRIVACY RISK (safe)"
+    }
+}

@@ -1,0 +1,96 @@
+{
+    "CTGAN": {
+        "Average KS Statistic": 0.08341968911917097,
+        "Average JSD": 0.10782579353606614,
+        "Correlation Difference": 0.11736425224520672,
+        "Privacy Risk Score": 0.27389940226254006,
+        "Average Categorical Difference": 0.19733196603339093,
+        "KS Test Results": {
+            "LAT": {
+                "KS Statistic": 0.09504533678756477,
+                "P Value": 5.217384162194542e-49
+            },
+            "LON": {
+                "KS Statistic": 0.11965673575129532,
+                "P Value": 1.6467300512070985e-77
+            },
+            "HEALTHCARE_EXPENSES": {
+                "KS Statistic": 0.049303756476683946,
+                "P Value": 1.7379609033561708e-13
+            },
+            "HEALTHCARE_COVERAGE": {
+                "KS Statistic": 0.09334520725388598,
+                "P Value": 2.7724754578697516e-47
+            },
+            "AGE": {
+                "KS Statistic": 0.05974740932642486,
+                "P Value": 1.3169835833954589e-19
+            }
+        },
+        "JSD Results": {
+            "LAT": 0.16559575113306593,
+            "LON": 0.15255512084458847,
+            "HEALTHCARE_EXPENSES": 0.07338757361515354,
+            "HEALTHCARE_COVERAGE": 0.030021148517085622,
+            "AGE": 0.11756937357043717
+        },
+        "Categorical Distribution Difference": {
+            "SUFFIX": 0.05934261658031085,
+            "MARITAL": 0.07618199481865284,
+            "RACE": 0.07172927461139897,
+            "ETHNICITY": 0.1002266839378238,
+            "GENDER": 0.07666774611398963,
+            "BIRTHPLACE": 0.13414831606217636,
+            "CITY": 0.1446729274611401,
+            "COUNTY": 0.11301813471502592,
+            "IS_ALIVE": 1.0
+        }
+    },
+    "TVAE": {
+        "Average KS Statistic": 0.07495142487046631,
+        "Average JSD": 0.11438300236224112,
+        "Correlation Difference": 0.03230595364154824,
+        "Privacy Risk Score": 0.24244955424666859,
+        "Average Categorical Difference": 0.32615500863557845,
+        "KS Test Results": {
+            "LAT": {
+                "KS Statistic": 0.030197538860103568,
+                "P Value": 2.5102323770605576e-05
+            },
+            "LON": {
+                "KS Statistic": 0.08006800518134716,
+                "P Value": 6.907032770028774e-35
+            },
+            "HEALTHCARE_EXPENSES": {
+                "KS Statistic": 0.049384715025906745,
+                "P Value": 1.5743878310632096e-13
+            },
+            "HEALTHCARE_COVERAGE": {
+                "KS Statistic": 0.13252914507772018,
+                "P Value": 4.724453704346329e-95
+            },
+            "AGE": {
+                "KS Statistic": 0.08257772020725387,
+                "P Value": 4.389825639537286e-37
+            }
+        },
+        "JSD Results": {
+            "LAT": 0.06863683347068372,
+            "LON": 0.12063206410753048,
+            "HEALTHCARE_EXPENSES": 0.12067338006957493,
+            "HEALTHCARE_COVERAGE": 0.08023775579556879,
+            "AGE": 0.18173497836784772
+        },
+        "Categorical Distribution Difference": {
+            "SUFFIX": 0.0063147668393782495,
+            "MARITAL": 0.14353950777202074,
+            "RACE": 0.16353626943005184,
+            "ETHNICITY": 0.10613665803108813,
+            "GENDER": 0.11633743523316059,
+            "BIRTHPLACE": 0.8822862694300507,
+            "CITY": 0.3069948186528494,
+            "COUNTY": 0.21024935233160624,
+            "IS_ALIVE": 1.0
+        }
+    }
+}
