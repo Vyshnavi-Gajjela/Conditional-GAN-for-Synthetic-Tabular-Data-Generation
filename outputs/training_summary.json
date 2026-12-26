@@ -1,0 +1,60 @@
+{
+    "Random State": 42,
+    "Reference Date": "2024-01-01",
+    "Training Rows": 9881,
+    "Test Rows": 2471,
+    "Number of Features": 13,
+    "Categorical Columns": [
+        "MARITAL",
+        "RACE",
+        "ETHNICITY",
+        "GENDER",
+        "BIRTHPLACE",
+        "CITY",
+        "COUNTY",
+        "IS_ALIVE"
+    ],
+    "Dataset SHA256": "c5d243f5f86a2c667757123e4604f0b5d158214ed2283f85a8cf8d804a52332d",
+    "Library Versions": {
+        "sdv": "1.38.5",
+        "torch": "2.16.0",
+        "pandas": "2.3.3",
+        "numpy": "2.5.5",
+        "scikit-learn": "1.10.0",
+        "mlflow": "3.19.0",
+        "joblib": "1.6.0"
+    },
+    "CTGAN": {
+        "Model": "CTGAN",
+        "Epochs": 100,
+        "Batch Size": 500,
+        "Training Time Seconds": 380.86914620001335,
+        "Validation Passed": true,
+        "MLflow Run ID": "1af4dd375991456fab1a59cae2bf2398",
+        "Model Parameters": {
+            "epochs": 100,
+            "batch_size": 500,
+            "verbose": true,
+            "enable_gpu": false,
+            "enforce_min_max_values": true,
+            "enforce_rounding": true,
+            "pac": 10
+        }
+    },
+    "TVAE": {
+        "Model": "TVAE",
+        "Epochs": 100,
+        "Batch Size": 500,
+        "Training Time Seconds": 90.91592030005995,
+        "Validation Passed": true,
+        "MLflow Run ID": "4d361cc779114fa39ceef568507eab4e",
+        "Model Parameters": {
+            "epochs": 100,
+            "batch_size": 500,
+            "verbose": true,
+            "enable_gpu": false,
+            "enforce_min_max_values": true,
+            "enforce_rounding": true
+        }
+    }
+}

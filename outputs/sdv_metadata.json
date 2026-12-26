@@ -1,0 +1,49 @@
+{
+    "tables": {
+        "patients": {
+            "columns": {
+                "MARITAL": {
+                    "sdtype": "categorical"
+                },
+                "RACE": {
+                    "sdtype": "categorical"
+                },
+                "ETHNICITY": {
+                    "sdtype": "categorical"
+                },
+                "GENDER": {
+                    "sdtype": "categorical"
+                },
+                "BIRTHPLACE": {
+                    "sdtype": "categorical"
+                },
+                "CITY": {
+                    "sdtype": "categorical"
+                },
+                "COUNTY": {
+                    "sdtype": "categorical"
+                },
+                "IS_ALIVE": {
+                    "sdtype": "categorical"
+                },
+                "LAT": {
+                    "sdtype": "numerical"
+                },
+                "LON": {
+                    "sdtype": "numerical"
+                },
+                "HEALTHCARE_EXPENSES": {
+                    "sdtype": "numerical"
+                },
+                "HEALTHCARE_COVERAGE": {
+                    "sdtype": "numerical"
+                },
+                "AGE": {
+                    "sdtype": "numerical"
+                }
+            }
+        }
+    },
+    "relationships": [],
+    "METADATA_SPEC_VERSION": "V1"
+}

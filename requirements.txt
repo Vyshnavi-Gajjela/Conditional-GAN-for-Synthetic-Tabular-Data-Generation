@@ -4,9 +4,8 @@ matplotlib
 seaborn
 scikit-learn
 scipy
-sdv
+sdv==1.38.5
 torch
 mlflow
 joblib
-python-dateutil
 streamlit

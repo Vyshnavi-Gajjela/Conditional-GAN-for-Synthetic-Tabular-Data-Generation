@@ -1,22 +1,62 @@
 {
     "CTGAN": {
         "Privacy Metrics": {
-            "Average Distance": 12.01339365171443,
-            "Minimum Distance": 2.549608835569419,
-            "Median Distance": 11.37815329131833,
-            "Maximum Distance": 45.808491890550684,
-            "Exact Duplicate Percentage": 0.0
+            "Average Distance": 0.4597825812162001,
+            "Minimum Distance": 0.03991669663336261,
+            "Median Distance": 0.46673690834251214,
+            "Maximum Distance": 1.5226364577579279,
+            "5th Percentile Distance": 0.2893843061039993,
+            "95th Percentile Distance": 0.6210738474155327,
+            "Exact Duplicate Count": 0,
+            "Exact Duplicate Percentage": 0.0,
+            "Reference Rows": 9881,
+            "Evaluated Rows": 9881,
+            "Percentage Below Baseline 5th Percentile": 1.5686671389535474
         },
-        "Interpretation": "LOW PRIVACY RISK (safe)"
+        "Baseline Metrics": {
+            "Average Distance": 0.3208273076084308,
+            "Minimum Distance": 0.018780368864833,
+            "Median Distance": 0.2995100946796676,
+            "Maximum Distance": 1.0498977185577656,
+            "5th Percentile Distance": 0.1788715550885634,
+            "95th Percentile Distance": 0.42832964084802405,
+            "Exact Duplicate Count": 0,
+            "Exact Duplicate Percentage": 0.0,
+            "Reference Rows": 9881,
+            "Evaluated Rows": 2471
+        },
+        "Distance Direction": "Synthetic to nearest training record",
+        "Distance Method": "Normalized mixed-feature Euclidean distance",
+        "Interpretation": "0.00% of synthetic records exactly match a training record. 1.57% of synthetic records are closer to training data than the held-out baseline 5th percentile distance. The synthetic median distance is higher than the held-out baseline median. These metrics are exploratory similarity indicators. They do not establish anonymity, differential privacy or protection against membership inference attacks."
     },
     "TVAE": {
         "Privacy Metrics": {
-            "Average Distance": 15.858518074323543,
-            "Minimum Distance": 2.5480310658286816,
-            "Median Distance": 15.053495209898188,
-            "Maximum Distance": 49.29395170628579,
-            "Exact Duplicate Percentage": 0.0
+            "Average Distance": 0.26955221672724794,
+            "Minimum Distance": 0.005637799003227788,
+            "Median Distance": 0.2938301010078968,
+            "Maximum Distance": 0.7633455836668754,
+            "5th Percentile Distance": 0.08467143791826214,
+            "95th Percentile Distance": 0.4154231247609416,
+            "Exact Duplicate Count": 0,
+            "Exact Duplicate Percentage": 0.0,
+            "Reference Rows": 9881,
+            "Evaluated Rows": 9881,
+            "Percentage Below Baseline 5th Percentile": 22.740613298249166
         },
-        "Interpretation": "LOW PRIVACY RISK (safe)"
+        "Baseline Metrics": {
+            "Average Distance": 0.3208273076084308,
+            "Minimum Distance": 0.018780368864833,
+            "Median Distance": 0.2995100946796676,
+            "Maximum Distance": 1.0498977185577656,
+            "5th Percentile Distance": 0.1788715550885634,
+            "95th Percentile Distance": 0.42832964084802405,
+            "Exact Duplicate Count": 0,
+            "Exact Duplicate Percentage": 0.0,
+            "Reference Rows": 9881,
+            "Evaluated Rows": 2471
+        },
+        "Distance Direction": "Synthetic to nearest training record",
+        "Distance Method": "Normalized mixed-feature Euclidean distance",
+        "Interpretation": "0.00% of synthetic records exactly match a training record. 22.74% of synthetic records are closer to training data than the held-out baseline 5th percentile distance. The synthetic median distance is lower than the held-out baseline median. These metrics are exploratory similarity indicators. They do not establish anonymity, differential privacy or protection against membership inference attacks."
     }
 }

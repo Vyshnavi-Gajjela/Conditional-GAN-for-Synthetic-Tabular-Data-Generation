@@ -2,90 +2,139 @@
 
 ## Project Overview
 
-This project generates realistic synthetic healthcare data using advanced generative models while preserving statistical fidelity and reducing privacy risks.
+This project implements an end-to-end synthetic healthcare data generation pipeline using deep generative models to generate tabular data and evaluate its statistical fidelity and privacy characteristics.
 
-The project compares:
-- CTGAN (Conditional Tabular GAN)
+The project compares two generative models:
+
+- CTGAN (Conditional Tabular Generative Adversarial Network)
 - TVAE (Tabular Variational Autoencoder)
 
-The generated synthetic data preserves:
-- numerical distributions
-- categorical distributions
-- feature correlations
-- healthcare expense patterns
-- geographic patterns
+The objective is to generate synthetic healthcare records that closely resemble the statistical properties of the reference dataset while assessing potential record-level privacy risks.
 
-The project also includes:
-- fidelity evaluation
-- privacy evaluation
-- MLflow experiment tracking
-- Streamlit deployment
+The pipeline supports data preprocessing, model training, conditional and unconditional generation, statistical evaluation, privacy analysis, MLflow experiment tracking and an interactive Streamlit dashboard.
 
 ---
 
 ## Features
 
-- CTGAN implementation
-- TVAE implementation
-- Synthetic healthcare data generation
-- Numerical fidelity evaluation
-- Categorical fidelity evaluation
-- KS Test evaluation
-- Jensen-Shannon Divergence
-- Correlation preservation
-- Privacy evaluation
+- CTGAN and TVAE model training using SDV
+- Automated data preprocessing and feature engineering
+- Training and held-out test dataset splitting
+- Reusable preprocessing configuration
+- Conditional and unconditional synthetic data generation
+- User-defined synthetic sample generation
+- Numerical and categorical fidelity evaluation
+- Kolmogorov-Smirnov (KS) Test
+- Jensen-Shannon Divergence (JSD)
+- Total Variation Distance (TVD)
+- Feature correlation analysis
+- Geographic distribution evaluation
+- Nearest-neighbor privacy analysis
+- Exact training record match detection
+- Held-out privacy baseline comparison
 - MLflow experiment tracking
-- Streamlit dashboard deployment
+- Interactive Streamlit dashboard
+- Downloadable synthetic datasets in CSV format
+- Automated end-to-end pipeline execution
 
 ---
 
 ## Dataset
 
-Dataset Used:
-- Synthea Synthetic Patient Dataset
+The project uses the **Synthea Synthetic Patient Dataset**.
 
-Dataset includes:
-- demographic information
-- healthcare expenses
-- healthcare coverage
-- geographic information
-- patient survival information
+Synthea generates simulated patient records for healthcare research and development without using actual patient records.
+
+The dataset contains:
+
+- Patient demographic information
+- Birth and death dates
+- Gender, race and ethnicity
+- Marital status
+- Geographic information
+- Healthcare expenses
+- Healthcare coverage
+
+Dataset source: [Synthea](https://synthetichealth.github.io/synthea/)
+
+The dataset is stored at:
+
+```text
+data/patients.csv
+```
 
 ---
 
 ## Tech Stack
 
-- Python
-- SDV
-- PyTorch
-- MLflow
-- Scikit-learn
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Streamlit
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| SDV | Tabular synthetic data generation |
+| PyTorch | Deep learning backend |
+| Pandas | Data processing and manipulation |
+| NumPy | Numerical computations |
+| SciPy | Statistical evaluation |
+| Scikit-learn | Data splitting, scaling and distance analysis |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| MLflow | Experiment tracking |
+| Streamlit | Interactive dashboard |
+
+---
+
+## Project Architecture
+
+```mermaid
+flowchart TD
+    A[Synthea Patient Dataset] --> B[Data Preprocessing]
+    B --> C[Training Dataset]
+    B --> D[Held-out Test Dataset]
+    C --> E[CTGAN Training]
+    C --> F[TVAE Training]
+    E --> G[CTGAN Synthetic Data]
+    F --> H[TVAE Synthetic Data]
+    G --> I[Fidelity Evaluation]
+    H --> I
+    D --> I
+    G --> J[Privacy Evaluation]
+    H --> J
+    C --> J
+    D --> J
+    E --> K[MLflow Experiment Tracking]
+    F --> K
+    I --> K
+    I --> L[Streamlit Dashboard]
+    J --> L
+    G --> L
+    H --> L
+```
 
 ---
 
 ## Project Structure
 
 ```text
-project/
+Conditional-GAN-for-Synthetic-Tabular-Data-Generation/
 │
 ├── data/
 │   └── patients.csv
 │
 ├── outputs/
+│   ├── preprocessing_state.json
+│   ├── train_processed.csv
+│   ├── test_processed.csv
 │   ├── ctgan_model.pkl
 │   ├── tvae_model.pkl
 │   ├── synthetic_ctgan.csv
 │   ├── synthetic_tvae.csv
+│   ├── training_summary.json
 │   ├── evaluation_results.json
 │   ├── privacy_results.json
 │   └── plots/
 │
 ├── src/
+│   ├── __init__.py
 │   ├── preprocess.py
 │   ├── train.py
 │   ├── generator.py
@@ -97,3 +146,309 @@ project/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
+```
+
+The files in the `outputs/` directory are generated by the pipeline.
+
+---
+
+## Methodology
+
+### 1. Data Preprocessing
+
+The preprocessing module prepares the dataset for generative model training.
+
+The preprocessing pipeline includes:
+
+- Removal of direct personal identifiers
+- Removal of selected high-cardinality attributes
+- Missing value handling
+- Date transformation
+- Age and survival status feature engineering
+- Categorical value handling
+- Duplicate record removal
+- Training and held-out test dataset splitting
+- Saving reusable preprocessing configuration
+
+Preprocessing parameters learned from data are fitted on the training dataset and applied consistently to the held-out dataset to reduce data leakage.
+
+### 2. Model Training
+
+#### CTGAN
+
+CTGAN is a generative adversarial network designed for tabular data containing numerical and categorical variables.
+
+It uses a generator and discriminator to learn complex data distributions and relationships between features.
+
+#### TVAE
+
+TVAE is a variational autoencoder designed for tabular data generation.
+
+It learns a probabilistic latent representation of the dataset and generates new records by sampling from the learned representation.
+
+The trained models are saved for subsequent synthetic data generation and evaluation.
+
+### 3. Synthetic Data Generation
+
+The generation module uses trained CTGAN and TVAE models to generate synthetic healthcare records.
+
+The generation process supports:
+
+- User-defined sample sizes
+- Unconditional generation
+- Conditional generation based on selected categorical attributes
+- Output schema validation
+- Feature consistency checks
+- CSV export
+
+Synthetic datasets generated during the pipeline are saved separately for model comparison.
+
+### 4. Fidelity Evaluation
+
+Both models are evaluated against the same held-out reference dataset.
+
+Training-reference metrics are also calculated for comparison with held-out evaluation metrics.
+
+### 5. Privacy Evaluation
+
+Privacy evaluation examines the similarity between generated records and training records.
+
+A held-out-to-training distance baseline provides additional context for interpreting synthetic-to-training distances.
+
+These metrics are preliminary privacy diagnostics rather than formal privacy guarantees.
+
+---
+
+## Evaluation Metrics
+
+| Metric | Description | Preferred Value |
+|---|---|---|
+| KS Statistic | Measures differences between numerical distributions | Lower |
+| Jensen-Shannon Divergence | Measures divergence between probability distributions | Lower |
+| Correlation Difference | Measures changes in numerical feature correlations | Lower |
+| Total Variation Distance | Measures differences between categorical distributions | Lower |
+| Geographic Distribution Difference | Measures differences in city-county distributions | Lower |
+| Nearest-Neighbor Distance | Measures proximity to training records | Compare with baseline |
+| Exact Duplicate Percentage | Measures generated records that exactly match training records | Lower |
+
+The evaluation module also generates empirical cumulative distribution plots and categorical distribution comparison visualizations.
+
+No single metric determines the overall quality of a synthetic dataset.
+
+---
+
+## Privacy Analysis
+
+The privacy evaluation module includes:
+
+- Average nearest-neighbor distance
+- Minimum nearest-neighbor distance
+- Maximum nearest-neighbor distance
+- Median nearest-neighbor distance
+- 5th percentile distance
+- 95th percentile distance
+- Exact training record match percentage
+- Percentage of generated records below the baseline 5th percentile
+- Comparison with held-out reference records
+
+These metrics help identify potentially concerning similarities between synthetic and training records.
+
+A larger nearest-neighbor distance does not necessarily indicate better privacy because it may also reflect reduced statistical fidelity.
+
+---
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Vyshnavi-Gajjela/Conditional-GAN-for-Synthetic-Tabular-Data-Generation.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Conditional-GAN-for-Synthetic-Tabular-Data-Generation
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate the virtual environment.
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Linux or macOS:
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Prepare the Dataset
+
+Ensure that the Synthea patient dataset is available at:
+
+```text
+data/patients.csv
+```
+
+---
+
+## Running the Project
+
+Execute the complete pipeline:
+
+```bash
+python main.py
+```
+
+The pipeline performs the following stages:
+
+1. Data preprocessing and model training
+2. Synthetic data generation
+3. Statistical fidelity evaluation
+4. Privacy evaluation
+
+The trained models, generated datasets, evaluation reports and visualizations are saved in the `outputs/` directory.
+
+---
+
+## Streamlit Dashboard
+
+Launch the dashboard after completing the pipeline:
+
+```bash
+streamlit run app.py
+```
+
+Open the application in your browser:
+
+```text
+http://localhost:8501
+```
+
+The dashboard includes five sections:
+
+### Synthetic Generation
+
+- CTGAN and TVAE model selection
+- Conditional and unconditional generation
+- Custom sample size selection
+- Generated dataset preview
+- CSV download
+
+### Fidelity Evaluation
+
+- Numerical distribution evaluation
+- Categorical distribution evaluation
+- Correlation preservation
+- Geographic fidelity
+- Training and held-out reference comparison
+- Feature-level evaluation metrics
+
+### Privacy Analysis
+
+- Nearest-neighbor distance metrics
+- Exact training record matches
+- Held-out baseline comparison
+- Privacy interpretation
+
+### Distributions
+
+- Numerical distribution visualizations
+- Categorical distribution comparison
+- CTGAN and TVAE visual comparison
+
+### Model Comparison
+
+- Statistical fidelity comparison
+- Metric-level model comparison
+- Training performance comparison
+- Sampling validation results
+
+---
+
+## MLflow Experiment Tracking
+
+MLflow is used to track model training and evaluation experiments.
+
+Tracked information includes:
+
+- Model configurations
+- Training parameters
+- Dataset dimensions
+- Number of epochs
+- Batch size
+- Training duration
+- Available training loss values
+- Evaluation metrics
+- Model and evaluation artifacts
+
+Launch the MLflow interface from the project directory:
+
+```bash
+mlflow ui
+```
+
+Access the dashboard at:
+
+```text
+http://localhost:5000
+```
+
+---
+
+## Generated Outputs
+
+| File | Description |
+|---|---|
+| preprocessing_state.json | Saved preprocessing configuration |
+| train_processed.csv | Processed training dataset |
+| test_processed.csv | Processed held-out test dataset |
+| ctgan_model.pkl | Trained CTGAN model |
+| tvae_model.pkl | Trained TVAE model |
+| synthetic_ctgan.csv | CTGAN-generated synthetic dataset |
+| synthetic_tvae.csv | TVAE-generated synthetic dataset |
+| training_summary.json | Model training configurations and performance |
+| evaluation_results.json | Statistical fidelity evaluation results |
+| privacy_results.json | Privacy metrics and baseline comparisons |
+| plots/ | Statistical comparison visualizations |
+
+---
+
+## Limitations
+
+- Statistical similarity does not guarantee practical downstream utility.
+- Synthetic data generation does not automatically guarantee privacy or anonymity.
+- Nearest-neighbor analysis does not replace formal privacy attacks or differential privacy guarantees.
+- Geographic distribution similarity does not guarantee accurate geographic coordinates.
+- Results depend on the dataset, preprocessing methodology and model hyperparameters.
+- The reference dataset is simulated healthcare data rather than actual patient records.
+- Generated records are not intended for clinical decision-making.
+
+---
+
+## Future Enhancements
+
+- Differentially private synthetic data generation
+- Hyperparameter optimization
+- Membership inference attack evaluation
+- Attribute inference attack evaluation
+- Downstream machine learning utility evaluation
+- Comparison with additional tabular generative models
+- Multi-table healthcare data generation
+- Docker-based containerization
+- Cloud deployment

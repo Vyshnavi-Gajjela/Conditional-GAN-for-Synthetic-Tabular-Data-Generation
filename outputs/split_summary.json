@@ -1,0 +1,12 @@
+{
+    "Original Rows": 12352,
+    "Duplicates Removed": 0,
+    "Training Rows": 9881,
+    "Test Rows": 2471,
+    "Random State": 42,
+    "Test Size": 0.2,
+    "Stratified by Survival Status": true,
+    "Processed Training Rows": 9881,
+    "Processed Test Rows": 2471,
+    "Features": 13
+}
